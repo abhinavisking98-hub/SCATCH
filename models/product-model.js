@@ -1,12 +1,17 @@
 const mongoose = require("mongoose");
 
 const productSchema = mongoose.Schema({
-  image: String,
+  image: Buffer,
   name: String,
   price: Number,
   discount: {
     type: Number,
     default: 0,
+  },
+  stock: {
+    type: Number,
+    default: 0,
+    min: 0,
   },
   bgcolor: String,
   panelcolor: String,

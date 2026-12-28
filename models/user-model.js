@@ -1,22 +1,36 @@
 const mongoose = require("mongoose");
 
 const userSchema = mongoose.Schema({
-  fullname: {
-    type: String,
-    minLength: 3,
-    trim: true,
-  },
+  fullname: String,
   email: String,
   password: String,
-  cart: {
-    type: Array,
-    default: [],
-  },
-  isadmin: Boolean,
-  orders: {
-    type: Array,
-    default: [],
-  },
+  cart: [
+    {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "product",
+    },
+  ],
+  orders: [
+    {
+      items: [
+        {
+          product: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "product",
+          },
+          name: String,
+          price: Number,
+          discount: Number,
+          qty: Number,
+        },
+      ],
+      total: Number,
+      createdAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
+  ],
   contact: Number,
   picture: String,
 });

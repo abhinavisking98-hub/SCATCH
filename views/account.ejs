@@ -1,0 +1,57 @@
+<%- include('./partials/header') %>
+
+<% if (typeof success !== "undefined" && success.length > 0) { %>
+    <div class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-blue-500 text-white z-20">
+        <span><%= success[0] %></span>
+    </div>
+<% } %>
+
+<% if (typeof error !== "undefined" && error.length > 0) { %>
+    <div class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-red-500 text-white z-20">
+        <span><%= error[0] %></span>
+    </div>
+<% } %>
+
+<div class="w-full min-h-screen px-20 py-20 flex flex-col gap-10">
+    <div class="border rounded-lg p-6 bg-white">
+        <h2 class="text-2xl font-semibold mb-1"><%= user.fullname %></h2>
+        <p class="text-sm text-gray-500"><%= user.email %></p>
+    </div>
+
+    <div class="flex flex-col gap-4">
+        <h3 class="text-xl font-semibold">Purchase History</h3>
+
+        <% const orders = user.orders || []; %>
+        <% if (orders.length === 0) { %>
+            <div class="border rounded-lg p-6 text-sm text-gray-500">
+                No purchases yet. <a href="/shop" class="underline text-black">Browse shop</a>
+            </div>
+        <% } else { %>
+            <% orders.forEach(function(order, idx) { %>
+                <div class="border rounded-lg p-5 bg-white flex flex-col gap-3">
+                    <div class="flex items-center justify-between border-b pb-3">
+                        <div>
+                            <span class="font-semibold">Order #<%= orders.length - idx %></span>
+                            <span class="text-xs text-gray-500 ml-3">
+                                <%= order.createdAt ? new Date(order.createdAt).toLocaleString() : '' %>
+                            </span>
+                        </div>
+                        <span class="font-semibold text-green-700">Total: ₹ <%= order.total || 0 %></span>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5 text-sm">
+                        <% (order.items || []).forEach(function(item) { %>
+                            <% const unit = Math.max(0, (Number(item.price) || 0) - (Number(item.discount) || 0)); %>
+                            <div class="flex justify-between">
+                                <span><%= item.name %> &times; <strong><%= item.qty %></strong></span>
+                                <span>₹ <%= unit * (item.qty || 0) %></span>
+                            </div>
+                        <% }); %>
+                    </div>
+                </div>
+            <% }); %>
+        <% } %>
+    </div>
+</div>
+
+<%- include('./partials/footer') %>

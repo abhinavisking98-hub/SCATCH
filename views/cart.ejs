@@ -1,0 +1,152 @@
+<%- include('./partials/header') %>
+
+<% if (typeof success !== "undefined" && success.length > 0) { %>
+    <div class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-blue-500 text-white z-20">
+        <span><%= success[0] %></span>
+    </div>
+<% } %>
+
+<% if (typeof error !== "undefined" && error.length > 0) { %>
+    <div class="fixed top-5 left-1/2 -translate-x-1/2 p-3 rounded-md bg-red-500 text-white z-20">
+        <span><%= error[0] %></span>
+    </div>
+<% } %>
+
+<div class="w-full min-h-screen px-20 py-20 flex flex-col gap-8">
+    <% const items = typeof cartItems !== "undefined" ? cartItems : []; %>
+
+    <% if (items.length === 0) { %>
+        <div class="py-16 text-center">
+            <h3 class="text-2xl font-semibold mb-3">Your cart is empty</h3>
+            <a href="/shop" class="px-5 py-2.5 rounded-full bg-black text-white text-sm">Go to Shop</a>
+        </div>
+    <% } else { %>
+        <div class="flex flex-wrap gap-8">
+            <% items.forEach(function(entry) { %>
+                <% const p = entry.product; %>
+                <% const netTotal = entry.qty * entry.unitPrice; %>
+                <div class="w-72 rounded-md overflow-hidden border cart-card"
+                    data-product-id="<%= p._id %>"
+                    data-unit-price="<%= entry.unitPrice %>"
+                    data-max-stock="<%= entry.maxStock %>">
+                    <div class="w-full h-56 flex items-center justify-center cart-bg"
+                        data-bgcolor="<%= p.bgcolor || '#f3f4f6' %>">
+                        <% if (p.image) { %>
+                            <img class="h-44 object-contain"
+                                src="data:image/jpeg;base64,<%= p.image.toString('base64') %>"
+                                alt="<%= p.name %>">
+                        <% } %>
+                    </div>
+
+                    <div class="p-4 flex flex-col gap-3 cart-panel"
+                        data-panelcolor="<%= p.panelcolor || '#e5e7eb' %>"
+                        data-textcolor="<%= p.textcolor || '#111827' %>">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-xl font-medium"><%= p.name %></h3>
+                                <p class="text-xs opacity-75">Max stock: <span class="max-stock-text"><%= entry.maxStock %></span></p>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button"
+                                    class="qty-inc w-7 h-7 rounded-full bg-white text-black flex items-center justify-center cursor-pointer disabled:opacity-40"
+                                    <%= entry.qty >= entry.maxStock ? 'disabled' : '' %>>+</button>
+                                <span class="qty-val px-2 py-1 rounded bg-white text-black text-sm font-medium min-w-[2.25rem] text-center">
+                                    <%= String(entry.qty).padStart(2, '0') %>
+                                </span>
+                                <button type="button"
+                                    class="qty-dec w-7 h-7 rounded-full bg-white text-black flex items-center justify-center cursor-pointer disabled:opacity-40"
+                                    <%= entry.qty <= 0 ? 'disabled' : '' %>>−</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-black/10">
+                            <span>Net Total</span>
+                            <span class="font-semibold">₹ <span class="net-total"><%= netTotal %></span></span>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+
+        <div class="pt-6 border-t flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-semibold">Grand Total (All Items)</h3>
+                <h3 class="text-2xl font-semibold text-green-700">₹ <span id="grand-total"><%= bill %></span></h3>
+            </div>
+            <form action="/checkout" method="post">
+                <button type="submit" class="px-6 py-3 bg-black text-white rounded-md cursor-pointer">
+                    Checkout
+                </button>
+            </form>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    document.querySelectorAll('.cart-bg').forEach(function (el) {
+        el.style.backgroundColor = el.dataset.bgcolor;
+    });
+    document.querySelectorAll('.cart-panel').forEach(function (el) {
+        el.style.backgroundColor = el.dataset.panelcolor;
+        el.style.color = el.dataset.textcolor;
+    });
+
+    function recalcGrandTotal() {
+        let total = 0;
+        document.querySelectorAll('.cart-card').forEach(function (card) {
+            total += Number(card.querySelector('.net-total').textContent) || 0;
+        });
+        const grandEl = document.getElementById('grand-total');
+        if (grandEl) grandEl.textContent = total;
+    }
+
+    document.querySelectorAll('.cart-card').forEach(function (card) {
+        const productId = card.dataset.productId;
+        const unitPrice = Number(card.dataset.unitPrice) || 0;
+        const maxStock = Number(card.dataset.maxStock) || 0;
+        const incBtn = card.querySelector('.qty-inc');
+        const decBtn = card.querySelector('.qty-dec');
+        const qtyEl = card.querySelector('.qty-val');
+        const netEl = card.querySelector('.net-total');
+
+        let currentQty = Math.min(maxStock, parseInt(qtyEl.textContent, 10) || 0);
+
+        async function setQty(nextQty) {
+            const clamped = Math.max(0, Math.min(maxStock, nextQty));
+            const res = await fetch('/cart/quantity/' + productId, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ qty: clamped })
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            currentQty = data.qty;
+
+            if (currentQty === 0) {
+                card.remove();
+                recalcGrandTotal();
+                if (document.querySelectorAll('.cart-card').length === 0) {
+                    location.reload();
+                }
+                return;
+            }
+
+            qtyEl.textContent = String(currentQty).padStart(2, '0');
+            netEl.textContent = data.netTotal ?? (currentQty * unitPrice);
+            incBtn.disabled = currentQty >= data.maxStock;
+            decBtn.disabled = currentQty <= 0;
+            recalcGrandTotal();
+        }
+
+        incBtn.addEventListener('click', function () {
+            setQty(currentQty + 1);
+        });
+
+        decBtn.addEventListener('click', function () {
+            setQty(currentQty - 1);
+        });
+    });
+</script>
+
+<%- include('./partials/footer') %>

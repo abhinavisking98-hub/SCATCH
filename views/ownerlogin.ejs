@@ -1,0 +1,24 @@
+<%- include('./partials/header') %>
+
+<div class="w-full min-h-screen flex items-center justify-center px-6 py-20">
+    <div class="w-full max-w-md border rounded-lg p-8">
+        <h1 class="text-2xl font-semibold mb-2">Owner Login</h1>
+        <p class="text-sm text-gray-500 mb-6">Sign in to manage SCATCH products.</p>
+
+        <% if (typeof error !== "undefined" && error.length > 0) { %>
+            <div class="mb-4 p-3 rounded bg-red-500 text-white text-sm">
+                <%= error[0] %>
+            </div>
+        <% } %>
+
+        <form action="/owners/login" method="post" class="flex flex-col gap-4">
+            <input class="border px-3 py-2 rounded" type="email" name="email" placeholder="Owner Email" required>
+            <input class="border px-3 py-2 rounded" type="password" name="password" placeholder="Password" required>
+            <button class="px-5 py-2.5 rounded-full bg-black text-white cursor-pointer" type="submit">
+                Login as Owner
+            </button>
+        </form>
+    </div>
+</div>
+
+<%- include('./partials/footer') %>
