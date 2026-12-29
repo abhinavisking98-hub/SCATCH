@@ -1,23 +1,30 @@
-<%- include('./partials/header') %>
+<%- include('./partials/header', { loggedin: false }) %>
 
-<div class="w-full min-h-screen flex items-center justify-center px-6 py-20">
-    <div class="w-full max-w-md border rounded-lg p-8">
-        <h1 class="text-2xl font-semibold mb-2">Owner Login</h1>
-        <p class="text-sm text-gray-500 mb-6">Sign in to manage SCATCH products.</p>
+<div class="w-full min-h-[calc(100vh-84px)] bg-[#f6f2ed] flex items-center justify-center px-6 py-16">
+    <div class="w-full max-w-md bg-white border border-[#4a3728]/25 p-10">
+        <p class="uppercase tracking-[0.2em] text-xs text-[#4a3728]/70 mb-2">Studio Access</p>
+        <h1 class="font-serif-display text-3xl text-[#4a3728] uppercase mb-2">Owner Login</h1>
+        <p class="text-sm text-[#4a3728]/70 mb-8">Sign in to manage SCATCH products and inventory.</p>
 
         <% if (typeof error !== "undefined" && error.length > 0) { %>
-            <div class="mb-4 p-3 rounded bg-red-500 text-white text-sm">
+            <div class="mb-5 p-3 bg-[#7f1d1d] text-white text-sm">
                 <%= error[0] %>
             </div>
         <% } %>
 
         <form action="/owners/login" method="post" class="flex flex-col gap-4">
-            <input class="border px-3 py-2 rounded" type="email" name="email" placeholder="Owner Email" required>
-            <input class="border px-3 py-2 rounded" type="password" name="password" placeholder="Password" required>
-            <button class="px-5 py-2.5 rounded-full bg-black text-white cursor-pointer" type="submit">
+            <input class="bg-[#f6f2ed] border border-[#4a3728]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#4a3728]"
+                type="email" name="email" placeholder="Owner Email" required>
+            <input class="bg-[#f6f2ed] border border-[#4a3728]/25 px-4 py-3 text-sm focus:outline-none focus:border-[#4a3728]"
+                type="password" name="password" placeholder="Password" required>
+            <button class="mt-2 px-6 py-3 bg-[#4a3728] text-white text-sm uppercase tracking-wide hover:bg-[#36271c] transition cursor-pointer" type="submit">
                 Login as Owner
             </button>
         </form>
+
+        <div class="mt-6 pt-5 border-t border-[#4a3728]/15">
+            <a href="/" class="text-sm underline underline-offset-4 text-[#4a3728]">&larr; Back to Home</a>
+        </div>
     </div>
 </div>
 

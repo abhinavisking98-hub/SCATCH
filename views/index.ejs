@@ -1,57 +1,154 @@
-<%- include('./partials/header') %>
+<%- include('./partials/header', { loggedin: false, isHeroNav: true }) %>
 
 <% if (typeof error !== "undefined" && error.length > 0) { %>
-    <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-red-500">
-        <span class="inline-block mt-1 mb-1 text-white">
-            <%= error %>
-        </span>
+    <div class="fixed top-6 left-1/2 -translate-x-1/2 px-5 py-3 bg-[#7f1d1d] text-white text-sm z-50 border border-white/20">
+        <%= error[0] %>
     </div>
 <% } %>
 
-<div class="w-full h-screen flex px-20">
-    <div class="w-1/2 flex items-center justify-center h-screen">
-        <div class="w-full px-32">
-            <h3 class="text-4xl">welcome to <span class="text-blue-400 font-semibold">Scatch</span></h3>
-            <h4 class="text-2xl mb-5">create your account</h4>
-            <form autocomplete="off" action="/users/register" method="post">
-                <input
-                    class="bg-zinc-100 block w-full px-3 py-2 border-[1px] rounded-md mb-3 border-zinc-200"
-                    type="text" placeholder="Full Name" name="fullname" required>
-                <input
-                    class="bg-zinc-100 block w-full px-3 py-2 border-[1px] rounded-md mb-3 border-zinc-200"
-                    type="email" placeholder="Email" name="email" required>
-                <input
-                    class="bg-zinc-100 block w-full px-3 py-2 border-[1px] rounded-md mb-3 border-zinc-200"
-                    type="password" placeholder="Password" name="password" required>
-                <input class="px-5 rounded-full py-3 mt-2 bg-blue-500 text-white cursor-pointer" type="submit"
-                    value="Create My Account">
-            </form>
+<section class="hero-tapestry w-full min-h-screen text-white px-8 md:px-16 pt-36 pb-16 flex flex-col justify-between">
+    <div class="max-w-4xl">
+        <p class="uppercase tracking-[0.25em] text-xs text-white/75 mb-4">Fresh Threads &middot; Handcrafted Carry</p>
+        <h1 class="font-serif-display text-5xl md:text-7xl lg:text-8xl leading-[0.98] font-semibold tracking-tight uppercase">
+            Traditional<br>Fabric
+        </h1>
+        <p class="mt-6 max-w-xl text-sm md:text-base text-white/80 leading-relaxed">
+            Timeless woven bags, heritage textures, and everyday essentials crafted with care—sign in below to explore the collection or manage your store.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#account-access" class="px-7 py-3 bg-white text-[#36271c] text-sm font-medium tracking-wide hover:bg-[#f6f2ed] transition">
+                Sign In / Register
+            </a>
+            <a href="/owners/login" class="px-7 py-3 border border-white text-white text-sm font-medium tracking-wide hover:bg-white hover:text-[#36271c] transition">
+                Login as Admin
+            </a>
         </div>
     </div>
 
-    <div class="w-1/2 flex items-center justify-center h-screen">
-        <div class="w-full px-32">
-            <h4 class="text-2xl capitalize mb-5">login your account</h4>
-            <form autocomplete="off" action="/users/login" method="post">
-                <input
-                    class="block bg-zinc-100 w-full px-3 py-2 border-[1px] rounded-md mb-3 border-zinc-200"
-                    type="email" placeholder="Email" name="email" required>
-                <input
-                    class="block bg-zinc-100 w-full px-3 py-2 border-[1px] rounded-md mb-3 border-zinc-200"
-                    type="password" placeholder="Password" name="password" required>
-                <input class="px-5 block rounded-full py-3 mt-2 bg-blue-500 text-white cursor-pointer" type="submit"
-                    value="Login">
-            </form>
+    <div class="mt-16 pt-8 border-t border-white/25 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/10 backdrop-blur-sm p-5 border border-white/15 flex gap-4 items-center">
+            <div class="w-16 h-16 shrink-0 bg-[#8c5e3c] flex items-center justify-center font-serif-display text-2xl">01</div>
+            <p class="text-xs leading-relaxed text-white/85">Woven motifs inspired by classic textile looms and enduring artisan patterns.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm p-5 border border-white/15 flex gap-4 items-center">
+            <div class="w-16 h-16 shrink-0 bg-[#6e462c] flex items-center justify-center font-serif-display text-2xl">02</div>
+            <p class="text-xs leading-relaxed text-white/85">Natural fibers and rich earthy palettes built to age gracefully with daily use.</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm p-5 border border-white/15 flex gap-4 items-center">
+            <div class="w-16 h-16 shrink-0 bg-[#563621] flex items-center justify-center font-serif-display text-2xl">03</div>
+            <p class="text-xs leading-relaxed text-white/85">Live inventory tracking directly from the owner studio to your shopping bag.</p>
+        </div>
+    </div>
+</section>
 
-            <div class="mt-6 pt-5 border-t border-zinc-200 flex items-center justify-between">
-                <span class="text-sm text-zinc-500">Store owner?</span>
-                <a href="/owners/login"
-                    class="px-5 py-2 rounded-full border border-zinc-900 text-zinc-900 text-sm hover:bg-zinc-900 hover:text-white transition">
-                    Login as Admin
-                </a>
+<section id="heritage" class="w-full px-8 md:px-16 py-24 bg-[#f6f2ed]">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+            <h2 class="font-serif-display text-4xl text-[#4a3728] uppercase tracking-wide mb-10">Table of Content</h2>
+            <ul class="divide-y divide-[#4a3728]/35 border-b border-[#4a3728]/35 font-serif-display text-xl text-[#4a3728]">
+                <li class="py-4 flex justify-between"><span>1. Patterns Across Cultures</span><span class="text-sm font-sans opacity-60">&rarr;</span></li>
+                <li class="py-4 flex justify-between"><span>2. Exploring Textile Heritage</span><span class="text-sm font-sans opacity-60">&rarr;</span></li>
+                <li class="py-4 flex justify-between"><span>3. The Meaning of Patterns</span><span class="text-sm font-sans opacity-60">&rarr;</span></li>
+                <li class="py-4 flex justify-between"><span>4. Traditional Dyeing Methods</span><span class="text-sm font-sans opacity-60">&rarr;</span></li>
+                <li class="py-4 flex justify-between"><span>5. Preserving Ancient Crafts</span><span class="text-sm font-sans opacity-60">&rarr;</span></li>
+                <li class="py-4 flex justify-between"><span>6. The Craft Behind Every Thread</span><span class="text-sm font-sans opacity-60">&rarr;</span></li>
+            </ul>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-3 gap-6 text-center md:text-left">
+            <div class="bg-white p-8 border border-[#4a3728]/15">
+                <p class="font-serif-display text-5xl text-[#4a3728]">70%</p>
+                <div class="w-full h-px bg-[#4a3728]/30 my-3"></div>
+                <p class="text-sm text-[#4a3728]/80">Threads of History</p>
+            </div>
+            <div class="bg-white p-8 border border-[#4a3728]/15">
+                <p class="font-serif-display text-5xl text-[#4a3728]">100%</p>
+                <div class="w-full h-px bg-[#4a3728]/30 my-3"></div>
+                <p class="text-sm text-[#4a3728]/80">Authentic Craft</p>
+            </div>
+            <div class="bg-white p-8 border border-[#4a3728]/15">
+                <p class="font-serif-display text-5xl text-[#4a3728]">999+</p>
+                <div class="w-full h-px bg-[#4a3728]/30 my-3"></div>
+                <p class="text-sm text-[#4a3728]/80">Happy Artisans</p>
             </div>
         </div>
     </div>
-</div>
+</section>
+
+<section id="account-access" class="w-full px-8 md:px-16 py-24 bg-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="mb-12 border-b border-[#4a3728]/25 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <p class="uppercase tracking-[0.2em] text-xs text-[#4a3728]/70 mb-2">Member Access</p>
+                <h2 class="font-serif-display text-4xl text-[#4a3728] uppercase">Welcome to Scatch</h2>
+            </div>
+            <a href="/owners/login" class="text-sm underline underline-offset-4 text-[#4a3728] font-medium">
+                Store owner? Login as Admin &rarr;
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="bg-[#f6f2ed] p-8 md:p-10 border border-[#4a3728]/20">
+                <h3 class="font-serif-display text-2xl text-[#4a3728] mb-2">01. Create Your Account</h3>
+                <p class="text-xs text-[#4a3728]/70 mb-6">Join to shop our collection and track your orders.</p>
+                <form autocomplete="off" action="/users/register" method="post" class="flex flex-col gap-4">
+                    <input class="bg-white w-full px-4 py-3 border border-[#4a3728]/25 text-sm focus:outline-none focus:border-[#4a3728]"
+                        type="text" placeholder="Full Name" name="fullname" required>
+                    <input class="bg-white w-full px-4 py-3 border border-[#4a3728]/25 text-sm focus:outline-none focus:border-[#4a3728]"
+                        type="email" placeholder="Email Address" name="email" required>
+                    <input class="bg-white w-full px-4 py-3 border border-[#4a3728]/25 text-sm focus:outline-none focus:border-[#4a3728]"
+                        type="password" placeholder="Password" name="password" required>
+                    <button type="submit" class="mt-2 px-6 py-3 bg-[#4a3728] text-white text-sm tracking-wide uppercase hover:bg-[#36271c] transition cursor-pointer">
+                        Create My Account
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-white p-8 md:p-10 border border-[#4a3728]/25 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-serif-display text-2xl text-[#4a3728] mb-2">02. Login Your Account</h3>
+                    <p class="text-xs text-[#4a3728]/70 mb-6">Welcome back. Sign in to view your cart and purchase history.</p>
+                    <form autocomplete="off" action="/users/login" method="post" class="flex flex-col gap-4">
+                        <input class="bg-[#f6f2ed] w-full px-4 py-3 border border-[#4a3728]/25 text-sm focus:outline-none focus:border-[#4a3728]"
+                            type="email" placeholder="Email Address" name="email" required>
+                        <input class="bg-[#f6f2ed] w-full px-4 py-3 border border-[#4a3728]/25 text-sm focus:outline-none focus:border-[#4a3728]"
+                            type="password" placeholder="Password" name="password" required>
+                        <button type="submit" class="mt-2 px-6 py-3 bg-[#4a3728] text-white text-sm tracking-wide uppercase hover:bg-[#36271c] transition cursor-pointer">
+                            Login
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mt-8 pt-5 border-t border-[#4a3728]/20 flex items-center justify-between">
+                    <span class="text-sm text-[#4a3728]/75">Store owner?</span>
+                    <a href="/owners/login"
+                        class="px-5 py-2 border border-[#4a3728] text-[#4a3728] text-sm hover:bg-[#4a3728] hover:text-white transition">
+                        Login as Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="w-full px-8 md:px-16 py-20 bg-[#f6f2ed] border-t border-[#4a3728]/20">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+        <div>
+            <h3 class="font-serif-display text-3xl text-[#4a3728] uppercase mb-4">Contact Us</h3>
+            <p class="text-sm text-[#4a3728]/75">Questions about orders or wholesale? Reach our studio team.</p>
+        </div>
+        <div>
+            <p class="font-serif-display text-lg text-[#4a3728] mb-1">Phone Number</p>
+            <p class="text-sm text-[#4a3728]/80 mb-5">+123-456-7890</p>
+            <p class="font-serif-display text-lg text-[#4a3728] mb-1">Email Address</p>
+            <p class="text-sm text-[#4a3728]/80">hello@scatchthreads.com</p>
+        </div>
+        <div>
+            <p class="font-serif-display text-lg text-[#4a3728] mb-1">Address</p>
+            <p class="text-sm text-[#4a3728]/80">123 Artisan Lane, Textile Quarter</p>
+        </div>
+    </div>
+</section>
 
 <%- include('./partials/footer') %>

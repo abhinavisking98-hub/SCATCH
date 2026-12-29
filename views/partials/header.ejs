@@ -1,24 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scatch</title>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <title>SCATCH — Fresh Threads</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --espresso: #4a3728;
+            --espresso-dark: #36271c;
+            --warm-sand: #f6f2ed;
+            --line-ink: #4a3728;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: var(--espresso-dark);
+        }
+        .font-serif-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .editorial-nav-box {
+            border: 1px solid currentColor;
+        }
+        .hero-tapestry {
+            background-color: #4a3728;
+            background-image:
+                linear-gradient(rgba(54, 39, 28, 0.80), rgba(54, 39, 28, 0.84)),
+                radial-gradient(circle at 25% 25%, #8c5e3c 2px, transparent 3px),
+                radial-gradient(circle at 75% 75%, #a16b43 2px, transparent 3px),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0, rgba(255,255,255,0.03) 12px, transparent 12px, transparent 24px);
+            background-size: auto, 48px 48px, 48px 48px, auto;
+        }
+    </style>
 </head>
+<body class="bg-white text-[#36271c] antialiased">
+    <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true; %>
+    <% var isHeroNav = typeof isHeroNav !== "undefined" ? isHeroNav : false; %>
 
-<body class="font-['helvetica_now_display']">
-    <nav class="w-full flex justify-between px-5 py-3 items-center">
-        <h3 class="text-xl">Scatch</h3>
-        <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true; %>
-        <% if (loggedin) { %>
-            <div class="flex gap-5">
-                <a href="/shop">Shop</a>
-                <a href="/cart">Cart</a>
-                <a href="/account">My Account</a>
-                <a class="text-red-600" href="/users/logout">Logout</a>
-            </div>
-        <% } %>
+    <nav class="w-full px-8 md:px-16 py-6 flex items-center justify-between <%= isHeroNav ? 'absolute top-0 left-0 z-30 text-white' : 'bg-white border-b border-[#e8dfd5] text-[#4a3728]' %>">
+        <a href="<%= loggedin ? '/shop' : '/' %>" class="font-serif-display tracking-[0.18em] text-lg uppercase font-semibold">
+            SCATCH
+        </a>
+
+        <div class="editorial-nav-box flex items-center divide-x <%= isHeroNav ? 'divide-white/40 border-white/80' : 'divide-[#4a3728]/30 border-[#4a3728]' %> text-sm">
+            <% if (loggedin) { %>
+                <a href="/shop" class="px-5 py-2 hover:bg-[#4a3728] hover:text-white transition">Shop</a>
+                <a href="/cart" class="px-5 py-2 hover:bg-[#4a3728] hover:text-white transition">Cart</a>
+                <a href="/account" class="px-5 py-2 hover:bg-[#4a3728] hover:text-white transition">My Account</a>
+                <a href="/users/logout" class="px-5 py-2 text-red-700 hover:bg-red-700 hover:text-white transition">Logout</a>
+            <% } else { %>
+                <a href="/" class="px-5 py-2 <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Home</a>
+                <a href="#heritage" class="px-5 py-2 <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">About Us</a>
+                <a href="#contact" class="px-5 py-2 <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Contact</a>
+                <a href="/owners/login" class="px-5 py-2 font-medium <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Admin</a>
+            <% } %>
+        </div>
     </nav>
