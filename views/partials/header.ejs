@@ -16,6 +16,10 @@
             --warm-sand: #f6f2ed;
             --line-ink: #4a3728;
         }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             font-family: 'Inter', sans-serif;
             background-color: #ffffff;
@@ -42,12 +46,16 @@
     <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true; %>
     <% var isHeroNav = typeof isHeroNav !== "undefined" ? isHeroNav : false; %>
 
-    <nav class="w-full px-8 md:px-16 py-6 flex items-center justify-between <%= isHeroNav ? 'absolute top-0 left-0 z-30 text-white' : 'bg-white border-b border-[#e8dfd5] text-[#4a3728]' %>">
-        <a href="<%= loggedin ? '/shop' : '/' %>" class="font-serif-display tracking-[0.18em] text-lg uppercase font-semibold">
+    <nav class="w-full px-5 sm:px-8 md:px-16 py-4 md:py-6 flex flex-wrap items-center justify-between <%= isHeroNav ? 'absolute top-0 left-0 z-30 text-white' : 'bg-white border-b border-[#e8dfd5] text-[#4a3728]' %>">
+        <a href="<%= loggedin ? '/shop' : '/' %>" class="font-serif-display tracking-[0.18em] text-base sm:text-lg uppercase font-semibold">
             SCATCH
         </a>
 
-        <div class="editorial-nav-box flex items-center divide-x <%= isHeroNav ? 'divide-white/40 border-white/80' : 'divide-[#4a3728]/30 border-[#4a3728]' %> text-sm">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden text-2xl leading-none p-1.5 rounded focus:outline-none">
+            <i id="mobile-menu-icon" class="ri-menu-line"></i>
+        </button>
+
+        <div class="hidden md:flex editorial-nav-box items-center divide-x <%= isHeroNav ? 'divide-white/40 border-white/80' : 'divide-[#4a3728]/30 border-[#4a3728]' %> text-sm">
             <% if (loggedin) { %>
                 <a href="/shop" class="px-5 py-2 hover:bg-[#4a3728] hover:text-white transition">Shop</a>
                 <a href="/cart" class="px-5 py-2 hover:bg-[#4a3728] hover:text-white transition">Cart</a>
@@ -60,4 +68,33 @@
                 <a href="/owners/login" class="px-5 py-2 font-medium <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Admin</a>
             <% } %>
         </div>
+
+        <div id="mobile-menu" class="hidden w-full mt-4 md:hidden flex flex-col divide-y text-sm border <%= isHeroNav ? 'bg-[#36271c]/95 backdrop-blur-sm border-white/30 divide-white/20 text-white' : 'bg-white border-[#e8dfd5] divide-[#e8dfd5] text-[#4a3728]' %>">
+            <% if (loggedin) { %>
+                <a href="/shop" class="px-4 py-3 hover:bg-[#4a3728] hover:text-white transition">Shop</a>
+                <a href="/cart" class="px-4 py-3 hover:bg-[#4a3728] hover:text-white transition">Cart</a>
+                <a href="/account" class="px-4 py-3 hover:bg-[#4a3728] hover:text-white transition">My Account</a>
+                <a href="/users/logout" class="px-4 py-3 text-red-700 hover:bg-red-700 hover:text-white transition">Logout</a>
+            <% } else { %>
+                <a href="/" class="px-4 py-3 <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Home</a>
+                <a href="#heritage" class="px-4 py-3 <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">About Us</a>
+                <a href="#contact" class="px-4 py-3 <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Contact</a>
+                <a href="/owners/login" class="px-4 py-3 font-medium <%= isHeroNav ? 'hover:bg-white hover:text-[#36271c]' : 'hover:bg-[#4a3728] hover:text-white' %> transition">Admin</a>
+            <% } %>
+        </div>
     </nav>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (btn && menu && icon) {
+                btn.addEventListener('click', function () {
+                    menu.classList.toggle('hidden');
+                    icon.classList.toggle('ri-menu-line');
+                    icon.classList.toggle('ri-close-line');
+                });
+            }
+        })();
+    </script>
